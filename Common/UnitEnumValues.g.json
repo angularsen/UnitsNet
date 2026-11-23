@@ -81,7 +81,9 @@
     "SquareMillimeter": 11,
     "SquareNauticalMile": 12,
     "SquareYard": 13,
-    "UsSurveySquareFoot": 14
+    "UsSurveySquareFoot": 14,
+    "CircularMil": 18,
+    "KilocircularMil": 20
   },
   "AreaDensity": {
     "KilogramPerSquareMeter": 1,
