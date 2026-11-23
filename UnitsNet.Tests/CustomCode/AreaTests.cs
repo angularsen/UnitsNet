@@ -12,7 +12,7 @@ namespace UnitsNet.Tests
 
         protected override double SquareMetersInOneSquareMeter => 1;
 
-        protected override double AcresInOneSquareMeter => 2.471053816137*1E-4;
+        protected override double AcresInOneSquareMeter => 2.471053816137 * 1E-4;
 
         protected override double HectaresInOneSquareMeter => 1E-4;
 
@@ -28,7 +28,7 @@ namespace UnitsNet.Tests
 
         protected override double SquareInchesInOneSquareMeter => 1550.003100;
 
-        protected override double SquareMilesInOneSquareMeter => 3.86102*1E-7;
+        protected override double SquareMilesInOneSquareMeter => 3.86102 * 1E-7;
 
         protected override double SquareYardsInOneSquareMeter => 1.19599;
 
@@ -36,10 +36,15 @@ namespace UnitsNet.Tests
 
         protected override double SquareNauticalMilesInOneSquareMeter => 0.00000029155335;
 
+        protected override double CircularMilsInOneSquareMeter => 1973525241.39d;
+
+        protected override double KilocircularMilsInOneSquareMeter => 1973525.24139d;
+
+
         [Fact]
         public void AreaDividedByLengthEqualsLength()
         {
-            Length length = Area.FromSquareMeters(50)/Length.FromMeters(5);
+            Length length = Area.FromSquareMeters(50) / Length.FromMeters(5);
             Assert.Equal(length, Length.FromMeters(10));
         }
 
