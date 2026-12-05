@@ -8,9 +8,9 @@ namespace UnitsNet
 {
     /// <summary>
     ///     Unable to parse because more than one unit of the given quantity type had this exact unit abbreviation.
-    ///     Example: Length.Parse("1 pt") will throw <see cref="AmbiguousUnitParseException" />, because both
-    ///     <see cref="LengthUnit.DtpPoint" /> and
-    ///     <see cref="LengthUnit.PrinterPoint" /> have "pt" as their abbreviation.
+    ///     Example: Mass.Parse("1 cwt") will throw <see cref="AmbiguousUnitParseException" />, because both
+    ///     <see cref="MassUnit.LongHundredweight" /> and
+    ///     <see cref="MassUnit.ShortHundredweight" /> have "cwt" as their abbreviation.
     /// </summary>
     public class AmbiguousUnitParseException : UnitsNetException
     {
