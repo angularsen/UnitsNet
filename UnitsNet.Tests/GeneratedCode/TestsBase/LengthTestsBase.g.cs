@@ -544,6 +544,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "4.2 DM", LengthUnit.DataMile, 4.2)]
         [InlineData("en-US", "4.2 dam", LengthUnit.Decameter, 4.2)]
         [InlineData("en-US", "4.2 dm", LengthUnit.Decimeter, 4.2)]
+        [InlineData("en-US", "4.2 pica", LengthUnit.DtpPica, 4.2)]
+        [InlineData("en-US", "4.2 pt", LengthUnit.DtpPoint, 4.2)]
         [InlineData("en-US", "4.2 fathom", LengthUnit.Fathom, 4.2)]
         [InlineData("en-US", "4.2 fm", LengthUnit.Femtometer, 4.2)]
         [InlineData("en-US", "4.2 ft", LengthUnit.Foot, 4.2)]
@@ -578,6 +580,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "4.2 nmi", LengthUnit.NauticalMile, 4.2)]
         [InlineData("en-US", "4.2 pc", LengthUnit.Parsec, 4.2)]
         [InlineData("en-US", "4.2 pm", LengthUnit.Picometer, 4.2)]
+        [InlineData("en-US", "4.2 pica (TeX)", LengthUnit.PrinterPica, 4.2)]
+        [InlineData("en-US", "4.2 pt (TeX)", LengthUnit.PrinterPoint, 4.2)]
         [InlineData("en-US", "4.2 shackle", LengthUnit.Shackle, 4.2)]
         [InlineData("en-US", "4.2 R⊙", LengthUnit.SolarRadius, 4.2)]
         [InlineData("en-US", "4.2 twip", LengthUnit.Twip, 4.2)]
@@ -632,8 +636,6 @@ namespace UnitsNet.Tests
         }
 
         [Theory]
-        [InlineData("en-US", "1 pica")] // [DtpPica, PrinterPica] 
-        [InlineData("en-US", "1 pt")] // [DtpPoint, PrinterPoint] 
         [InlineData("ru-RU", "1 мил")] // [Mil, NauticalMile] 
         [InlineData("zh-CN", "1 纳米")] // [Nanometer, NauticalMile] 
         public void ParseWithAmbiguousAbbreviation(string culture, string quantityString)
@@ -651,6 +653,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "4.2 DM", LengthUnit.DataMile, 4.2)]
         [InlineData("en-US", "4.2 dam", LengthUnit.Decameter, 4.2)]
         [InlineData("en-US", "4.2 dm", LengthUnit.Decimeter, 4.2)]
+        [InlineData("en-US", "4.2 pica", LengthUnit.DtpPica, 4.2)]
+        [InlineData("en-US", "4.2 pt", LengthUnit.DtpPoint, 4.2)]
         [InlineData("en-US", "4.2 fathom", LengthUnit.Fathom, 4.2)]
         [InlineData("en-US", "4.2 fm", LengthUnit.Femtometer, 4.2)]
         [InlineData("en-US", "4.2 ft", LengthUnit.Foot, 4.2)]
@@ -685,6 +689,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "4.2 nmi", LengthUnit.NauticalMile, 4.2)]
         [InlineData("en-US", "4.2 pc", LengthUnit.Parsec, 4.2)]
         [InlineData("en-US", "4.2 pm", LengthUnit.Picometer, 4.2)]
+        [InlineData("en-US", "4.2 pica (TeX)", LengthUnit.PrinterPica, 4.2)]
+        [InlineData("en-US", "4.2 pt (TeX)", LengthUnit.PrinterPoint, 4.2)]
         [InlineData("en-US", "4.2 shackle", LengthUnit.Shackle, 4.2)]
         [InlineData("en-US", "4.2 R⊙", LengthUnit.SolarRadius, 4.2)]
         [InlineData("en-US", "4.2 twip", LengthUnit.Twip, 4.2)]
@@ -739,8 +745,6 @@ namespace UnitsNet.Tests
         }
 
         [Theory]
-        [InlineData("en-US", "1 pica")] // [DtpPica, PrinterPica] 
-        [InlineData("en-US", "1 pt")] // [DtpPoint, PrinterPoint] 
         [InlineData("ru-RU", "1 мил")] // [Mil, NauticalMile] 
         [InlineData("zh-CN", "1 纳米")] // [Nanometer, NauticalMile] 
         public void TryParseWithAmbiguousAbbreviation(string culture, string quantityString)
@@ -758,6 +762,8 @@ namespace UnitsNet.Tests
         [InlineData("DM", LengthUnit.DataMile)]
         [InlineData("dam", LengthUnit.Decameter)]
         [InlineData("dm", LengthUnit.Decimeter)]
+        [InlineData("pica", LengthUnit.DtpPica)]
+        [InlineData("pt", LengthUnit.DtpPoint)]
         [InlineData("fathom", LengthUnit.Fathom)]
         [InlineData("fm", LengthUnit.Femtometer)]
         [InlineData("ft", LengthUnit.Foot)]
@@ -792,6 +798,8 @@ namespace UnitsNet.Tests
         [InlineData("nmi", LengthUnit.NauticalMile)]
         [InlineData("pc", LengthUnit.Parsec)]
         [InlineData("pm", LengthUnit.Picometer)]
+        [InlineData("pica (TeX)", LengthUnit.PrinterPica)]
+        [InlineData("pt (TeX)", LengthUnit.PrinterPoint)]
         [InlineData("shackle", LengthUnit.Shackle)]
         [InlineData("R⊙", LengthUnit.SolarRadius)]
         [InlineData("twip", LengthUnit.Twip)]
@@ -815,6 +823,8 @@ namespace UnitsNet.Tests
         [InlineData("DM", LengthUnit.DataMile)]
         [InlineData("dam", LengthUnit.Decameter)]
         [InlineData("dm", LengthUnit.Decimeter)]
+        [InlineData("pica", LengthUnit.DtpPica)]
+        [InlineData("pt", LengthUnit.DtpPoint)]
         [InlineData("fathom", LengthUnit.Fathom)]
         [InlineData("fm", LengthUnit.Femtometer)]
         [InlineData("ft", LengthUnit.Foot)]
@@ -849,6 +859,8 @@ namespace UnitsNet.Tests
         [InlineData("nmi", LengthUnit.NauticalMile)]
         [InlineData("pc", LengthUnit.Parsec)]
         [InlineData("pm", LengthUnit.Picometer)]
+        [InlineData("pica (TeX)", LengthUnit.PrinterPica)]
+        [InlineData("pt (TeX)", LengthUnit.PrinterPoint)]
         [InlineData("shackle", LengthUnit.Shackle)]
         [InlineData("R⊙", LengthUnit.SolarRadius)]
         [InlineData("twip", LengthUnit.Twip)]
@@ -872,6 +884,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "DM", LengthUnit.DataMile)]
         [InlineData("en-US", "dam", LengthUnit.Decameter)]
         [InlineData("en-US", "dm", LengthUnit.Decimeter)]
+        [InlineData("en-US", "pica", LengthUnit.DtpPica)]
+        [InlineData("en-US", "pt", LengthUnit.DtpPoint)]
         [InlineData("en-US", "fathom", LengthUnit.Fathom)]
         [InlineData("en-US", "fm", LengthUnit.Femtometer)]
         [InlineData("en-US", "ft", LengthUnit.Foot)]
@@ -906,6 +920,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "nmi", LengthUnit.NauticalMile)]
         [InlineData("en-US", "pc", LengthUnit.Parsec)]
         [InlineData("en-US", "pm", LengthUnit.Picometer)]
+        [InlineData("en-US", "pica (TeX)", LengthUnit.PrinterPica)]
+        [InlineData("en-US", "pt (TeX)", LengthUnit.PrinterPoint)]
         [InlineData("en-US", "shackle", LengthUnit.Shackle)]
         [InlineData("en-US", "R⊙", LengthUnit.SolarRadius)]
         [InlineData("en-US", "twip", LengthUnit.Twip)]
@@ -968,6 +984,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "DM", LengthUnit.DataMile)]
         [InlineData("en-US", "dam", LengthUnit.Decameter)]
         [InlineData("en-US", "dm", LengthUnit.Decimeter)]
+        [InlineData("en-US", "pica", LengthUnit.DtpPica)]
+        [InlineData("en-US", "pt", LengthUnit.DtpPoint)]
         [InlineData("en-US", "fathom", LengthUnit.Fathom)]
         [InlineData("en-US", "fm", LengthUnit.Femtometer)]
         [InlineData("en-US", "ft", LengthUnit.Foot)]
@@ -1002,6 +1020,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "nmi", LengthUnit.NauticalMile)]
         [InlineData("en-US", "pc", LengthUnit.Parsec)]
         [InlineData("en-US", "pm", LengthUnit.Picometer)]
+        [InlineData("en-US", "pica (TeX)", LengthUnit.PrinterPica)]
+        [InlineData("en-US", "pt (TeX)", LengthUnit.PrinterPoint)]
         [InlineData("en-US", "shackle", LengthUnit.Shackle)]
         [InlineData("en-US", "R⊙", LengthUnit.SolarRadius)]
         [InlineData("en-US", "twip", LengthUnit.Twip)]
@@ -1054,8 +1074,6 @@ namespace UnitsNet.Tests
         }
 
         [Theory]
-        [InlineData("en-US", "pica")] // [DtpPica, PrinterPica]
-        [InlineData("en-US", "pt")] // [DtpPoint, PrinterPoint]
         [InlineData("ru-RU", "мил")] // [Mil, NauticalMile]
         [InlineData("zh-CN", "纳米")] // [Nanometer, NauticalMile]
         public void ParseUnitWithAmbiguousAbbreviation(string culture, string abbreviation)
@@ -1073,6 +1091,8 @@ namespace UnitsNet.Tests
         [InlineData("DM", LengthUnit.DataMile)]
         [InlineData("dam", LengthUnit.Decameter)]
         [InlineData("dm", LengthUnit.Decimeter)]
+        [InlineData("pica", LengthUnit.DtpPica)]
+        [InlineData("pt", LengthUnit.DtpPoint)]
         [InlineData("fathom", LengthUnit.Fathom)]
         [InlineData("fm", LengthUnit.Femtometer)]
         [InlineData("ft", LengthUnit.Foot)]
@@ -1107,6 +1127,8 @@ namespace UnitsNet.Tests
         [InlineData("nmi", LengthUnit.NauticalMile)]
         [InlineData("pc", LengthUnit.Parsec)]
         [InlineData("pm", LengthUnit.Picometer)]
+        [InlineData("pica (TeX)", LengthUnit.PrinterPica)]
+        [InlineData("pt (TeX)", LengthUnit.PrinterPoint)]
         [InlineData("shackle", LengthUnit.Shackle)]
         [InlineData("R⊙", LengthUnit.SolarRadius)]
         [InlineData("twip", LengthUnit.Twip)]
@@ -1130,6 +1152,8 @@ namespace UnitsNet.Tests
         [InlineData("DM", LengthUnit.DataMile)]
         [InlineData("dam", LengthUnit.Decameter)]
         [InlineData("dm", LengthUnit.Decimeter)]
+        [InlineData("pica", LengthUnit.DtpPica)]
+        [InlineData("pt", LengthUnit.DtpPoint)]
         [InlineData("fathom", LengthUnit.Fathom)]
         [InlineData("fm", LengthUnit.Femtometer)]
         [InlineData("ft", LengthUnit.Foot)]
@@ -1164,6 +1188,8 @@ namespace UnitsNet.Tests
         [InlineData("nmi", LengthUnit.NauticalMile)]
         [InlineData("pc", LengthUnit.Parsec)]
         [InlineData("pm", LengthUnit.Picometer)]
+        [InlineData("pica (TeX)", LengthUnit.PrinterPica)]
+        [InlineData("pt (TeX)", LengthUnit.PrinterPoint)]
         [InlineData("shackle", LengthUnit.Shackle)]
         [InlineData("R⊙", LengthUnit.SolarRadius)]
         [InlineData("twip", LengthUnit.Twip)]
@@ -1187,6 +1213,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "DM", LengthUnit.DataMile)]
         [InlineData("en-US", "dam", LengthUnit.Decameter)]
         [InlineData("en-US", "dm", LengthUnit.Decimeter)]
+        [InlineData("en-US", "pica", LengthUnit.DtpPica)]
+        [InlineData("en-US", "pt", LengthUnit.DtpPoint)]
         [InlineData("en-US", "fathom", LengthUnit.Fathom)]
         [InlineData("en-US", "fm", LengthUnit.Femtometer)]
         [InlineData("en-US", "ft", LengthUnit.Foot)]
@@ -1221,6 +1249,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "nmi", LengthUnit.NauticalMile)]
         [InlineData("en-US", "pc", LengthUnit.Parsec)]
         [InlineData("en-US", "pm", LengthUnit.Picometer)]
+        [InlineData("en-US", "pica (TeX)", LengthUnit.PrinterPica)]
+        [InlineData("en-US", "pt (TeX)", LengthUnit.PrinterPoint)]
         [InlineData("en-US", "shackle", LengthUnit.Shackle)]
         [InlineData("en-US", "R⊙", LengthUnit.SolarRadius)]
         [InlineData("en-US", "twip", LengthUnit.Twip)]
@@ -1283,6 +1313,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "DM", LengthUnit.DataMile)]
         [InlineData("en-US", "dam", LengthUnit.Decameter)]
         [InlineData("en-US", "dm", LengthUnit.Decimeter)]
+        [InlineData("en-US", "pica", LengthUnit.DtpPica)]
+        [InlineData("en-US", "pt", LengthUnit.DtpPoint)]
         [InlineData("en-US", "fathom", LengthUnit.Fathom)]
         [InlineData("en-US", "fm", LengthUnit.Femtometer)]
         [InlineData("en-US", "ft", LengthUnit.Foot)]
@@ -1317,6 +1349,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "nmi", LengthUnit.NauticalMile)]
         [InlineData("en-US", "pc", LengthUnit.Parsec)]
         [InlineData("en-US", "pm", LengthUnit.Picometer)]
+        [InlineData("en-US", "pica (TeX)", LengthUnit.PrinterPica)]
+        [InlineData("en-US", "pt (TeX)", LengthUnit.PrinterPoint)]
         [InlineData("en-US", "shackle", LengthUnit.Shackle)]
         [InlineData("en-US", "R⊙", LengthUnit.SolarRadius)]
         [InlineData("en-US", "twip", LengthUnit.Twip)]
@@ -1369,8 +1403,6 @@ namespace UnitsNet.Tests
         }
 
         [Theory]
-        [InlineData("en-US", "pica")] // [DtpPica, PrinterPica]
-        [InlineData("en-US", "pt")] // [DtpPoint, PrinterPoint]
         [InlineData("ru-RU", "мил")] // [Mil, NauticalMile]
         [InlineData("zh-CN", "纳米")] // [Nanometer, NauticalMile]
         public void TryParseUnitWithAmbiguousAbbreviation(string culture, string abbreviation)
@@ -1414,8 +1446,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", LengthUnit.NauticalMile, "NM")]
         [InlineData("en-US", LengthUnit.Parsec, "pc")]
         [InlineData("en-US", LengthUnit.Picometer, "pm")]
-        [InlineData("en-US", LengthUnit.PrinterPica, "pica")]
-        [InlineData("en-US", LengthUnit.PrinterPoint, "pt")]
+        [InlineData("en-US", LengthUnit.PrinterPica, "pica (TeX)")]
+        [InlineData("en-US", LengthUnit.PrinterPoint, "pt (TeX)")]
         [InlineData("en-US", LengthUnit.Shackle, "shackle")]
         [InlineData("en-US", LengthUnit.SolarRadius, "R⊙")]
         [InlineData("en-US", LengthUnit.Twip, "twip")]
@@ -1795,8 +1827,8 @@ namespace UnitsNet.Tests
             Assert.Equal("1 NM", new Length(1, LengthUnit.NauticalMile).ToString());
             Assert.Equal("1 pc", new Length(1, LengthUnit.Parsec).ToString());
             Assert.Equal("1 pm", new Length(1, LengthUnit.Picometer).ToString());
-            Assert.Equal("1 pica", new Length(1, LengthUnit.PrinterPica).ToString());
-            Assert.Equal("1 pt", new Length(1, LengthUnit.PrinterPoint).ToString());
+            Assert.Equal("1 pica (TeX)", new Length(1, LengthUnit.PrinterPica).ToString());
+            Assert.Equal("1 pt (TeX)", new Length(1, LengthUnit.PrinterPoint).ToString());
             Assert.Equal("1 shackle", new Length(1, LengthUnit.Shackle).ToString());
             Assert.Equal("1 R⊙", new Length(1, LengthUnit.SolarRadius).ToString());
             Assert.Equal("1 twip", new Length(1, LengthUnit.Twip).ToString());
@@ -1845,8 +1877,8 @@ namespace UnitsNet.Tests
             Assert.Equal("1 NM", new Length(1, LengthUnit.NauticalMile).ToString(swedishCulture));
             Assert.Equal("1 pc", new Length(1, LengthUnit.Parsec).ToString(swedishCulture));
             Assert.Equal("1 pm", new Length(1, LengthUnit.Picometer).ToString(swedishCulture));
-            Assert.Equal("1 pica", new Length(1, LengthUnit.PrinterPica).ToString(swedishCulture));
-            Assert.Equal("1 pt", new Length(1, LengthUnit.PrinterPoint).ToString(swedishCulture));
+            Assert.Equal("1 pica (TeX)", new Length(1, LengthUnit.PrinterPica).ToString(swedishCulture));
+            Assert.Equal("1 pt (TeX)", new Length(1, LengthUnit.PrinterPoint).ToString(swedishCulture));
             Assert.Equal("1 shackle", new Length(1, LengthUnit.Shackle).ToString(swedishCulture));
             Assert.Equal("1 R⊙", new Length(1, LengthUnit.SolarRadius).ToString(swedishCulture));
             Assert.Equal("1 twip", new Length(1, LengthUnit.Twip).ToString(swedishCulture));

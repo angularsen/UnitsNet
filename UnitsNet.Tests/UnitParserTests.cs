@@ -196,14 +196,14 @@ public class UnitParserTests
     public void Parse_AmbiguousUnitsThrowsException()
     {
         // Act 1
-        var exception1 = Assert.Throws<AmbiguousUnitParseException>(() => UnitsNetSetup.Default.UnitParser.Parse<LengthUnit>("pt"));
+        var exception1 = Assert.Throws<AmbiguousUnitParseException>(() => UnitsNetSetup.Default.UnitParser.Parse<MassUnit>("cwt"));
 
         // Act 2
-        var exception2 = Assert.Throws<AmbiguousUnitParseException>(() => Length.Parse("1 pt", CultureInfo.InvariantCulture));
+        var exception2 = Assert.Throws<AmbiguousUnitParseException>(() => Mass.Parse("1 cwt", CultureInfo.InvariantCulture));
 
         // Assert
-        Assert.Equal("""Cannot parse "pt" since it matches multiple units: DtpPoint ("pt"), PrinterPoint ("pt").""", exception1.Message);
-        Assert.Equal("""Cannot parse "pt" since it matches multiple units: DtpPoint ("pt"), PrinterPoint ("pt").""", exception2.Message);
+        Assert.Equal("""Cannot parse "cwt" since it matches multiple units: LongHundredweight ("cwt"), ShortHundredweight ("cwt").""", exception1.Message);
+        Assert.Equal("""Cannot parse "cwt" since it matches multiple units: LongHundredweight ("cwt"), ShortHundredweight ("cwt").""", exception2.Message);
     }
 
     [Theory]
@@ -279,8 +279,8 @@ public class UnitParserTests
     public void TryParse_WithAmbiguousUnits_ReturnsFalse()
     {
         UnitParser unitParser = UnitsNetSetup.Default.UnitParser;
-        Assert.False(unitParser.TryParse("pt", CultureInfo.InvariantCulture, out LengthUnit _));
-        Assert.False(unitParser.TryParse("pt", Length.Info.UnitInfos, CultureInfo.InvariantCulture, out UnitInfo<Length, LengthUnit>? _));
+        Assert.False(unitParser.TryParse("cwt", CultureInfo.InvariantCulture, out MassUnit _));
+        Assert.False(unitParser.TryParse("cwt", Mass.Info.UnitInfos, CultureInfo.InvariantCulture, out UnitInfo<Mass, MassUnit>? _));
     }
 
     [Theory]
@@ -401,8 +401,8 @@ public class UnitParserTests
     public void GetUnitFromAbbreviation_WithAmbiguousUnits_ThrowsException()
     {
         AmbiguousUnitParseException ex = Assert.Throws<AmbiguousUnitParseException>(() =>
-            UnitParser.Default.GetUnitFromAbbreviation("Length", "pt", CultureInfo.InvariantCulture));
-        Assert.Equal("""Cannot parse "pt" since it matches multiple units: DtpPoint ("pt"), PrinterPoint ("pt").""", ex.Message);
+            UnitParser.Default.GetUnitFromAbbreviation("Mass", "cwt", CultureInfo.InvariantCulture));
+        Assert.Equal("""Cannot parse "cwt" since it matches multiple units: LongHundredweight ("cwt"), ShortHundredweight ("cwt").""", ex.Message);
     }
 
     [Fact]
@@ -441,7 +441,7 @@ public class UnitParserTests
     [Fact]
     public void TryGetUnitFromAbbreviation_WithAmbiguousUnits_ReturnsFalse()
     {
-        var success = UnitParser.Default.TryGetUnitFromAbbreviation("Length", "pt", CultureInfo.InvariantCulture, out UnitInfo? unitInfo);
+        var success = UnitParser.Default.TryGetUnitFromAbbreviation("Mass", "cwt", CultureInfo.InvariantCulture, out UnitInfo? unitInfo);
         Assert.False(success);
         Assert.Null(unitInfo);
     }

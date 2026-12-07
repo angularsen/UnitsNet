@@ -193,6 +193,19 @@ namespace UnitsNet.Tests
             Assert.Equal("2 cm", valueString);
         }
 
+        [Theory]
+        [InlineData("10pt", 10, LengthUnit.DtpPoint)]
+        [InlineData("10 pt (TeX)", 10, LengthUnit.PrinterPoint)]
+        [InlineData("2 pica", 2, LengthUnit.DtpPica)]
+        [InlineData("2 pica (TeX)", 2, LengthUnit.PrinterPica)]
+        public void Parse_PointAndPicaAbbreviations_ReturnsExpectedUnit(string str, decimal expectedValue, LengthUnit expectedUnit)
+        {
+            var length = Length.Parse(str, CultureInfo.InvariantCulture);
+
+            Assert.Equal(expectedValue, length.Value);
+            Assert.Equal(expectedUnit, length.Unit);
+        }
+
         [Fact]
         public void NegativeLengthToStonePoundsReturnsCorrectValues()
         {

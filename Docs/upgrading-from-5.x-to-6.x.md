@@ -78,6 +78,10 @@ as binary floating point lose precision.
 - `Volume` abbreviations `hm³` and `km³` now parse unambiguously as true cubic hectometers and cubic kilometers.
 - Thousand cubic meters now formats as `10³·m³`, with `kcm` and `Kcm` as parsing aliases.
 - Count-style cubic-foot volume units now format as `Ccf`, `Mcf`, and `MMcf`.
+- `Length` abbreviations `pt` and `pica` now parse as `DtpPoint` and `DtpPica`, and `PrinterPoint` and `PrinterPica`
+  (the TeX units) format as `pt (TeX)` and `pica (TeX)`. v5 formatted the TeX units as plain `pt` and `pica`, so a
+  saved TeX length now parses about 0.375% larger. Qualify saved values known to be TeX as `pt (TeX)` or `pica (TeX)`
+  before parsing them. #1573
 
 ### Serialization
 
