@@ -20,6 +20,27 @@ public class AbbreviatedUnitsConverterWithRoundTripFormatOptionsTests : JsonNetS
     }
 
     [Fact]
+    public void SerializeObject_CustomNegativeSign_UsesJsonMinusSign()
+    {
+        var previous = CultureInfo.CurrentCulture;
+        try
+        {
+            var culture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+            culture.NumberFormat.NegativeSign = "\u061c-";
+            CultureInfo.CurrentCulture = culture;
+            var quantity = new Mass(-1.2, MassUnit.Milligram);
+            var payload = SerializeObject(quantity);
+
+            Assert.DoesNotContain("\u061c", payload, StringComparison.Ordinal);
+            Assert.Equal(quantity, DeserializeObject<Mass>(payload));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previous;
+        }
+    }
+
+    [Fact]
     public void Serializing_Quantity_WithDecimalNotationAndAbbreviatedUnit()
     {
         // Arrange
