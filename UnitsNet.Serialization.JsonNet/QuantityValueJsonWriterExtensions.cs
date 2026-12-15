@@ -65,7 +65,7 @@ internal static class QuantityValueJsonWriterExtensions
         if (!QuantityValue.HasNonDecimalFactors(denominator))
         {
             // failed to format the value as a decimal number
-            writer.WriteValue($"{numerator}/{denominator}");
+            writer.WriteValue(FormattableString.Invariant($"{numerator}/{denominator}"));
             return;
         }
 
@@ -76,7 +76,7 @@ internal static class QuantityValueJsonWriterExtensions
             var bufferSize = 512;
             Span<char> charBuffer = stackalloc char[bufferSize];
             int charsWritten;
-            while (!quotient.TryFormat(charBuffer, out charsWritten))
+            while (!quotient.TryFormat(charBuffer, out charsWritten, provider: CultureInfo.InvariantCulture))
             {
                 bufferSize *= 4;
                 charBuffer = new char[bufferSize];
@@ -111,7 +111,7 @@ internal static class QuantityValueJsonWriterExtensions
             writer.WriteRawValue(new string(charBuffer[..charsWritten]));
 #else
         // decimal number
-        StringBuilder sb = new StringBuilder(quotient.ToString()).Append('.');
+        StringBuilder sb = new StringBuilder(quotient.ToString(CultureInfo.InvariantCulture)).Append('.');
         BigInteger ten = 10;
         remainder = BigInteger.Abs(remainder);
         do
@@ -153,10 +153,10 @@ internal static class QuantityValueJsonWriterExtensions
 #if NET
                 Span<char> charBuffer = stackalloc char[bufferSize];
 
-                quotient.TryFormat(charBuffer, out var charsWritten);
+                quotient.TryFormat(charBuffer, out var charsWritten, provider: CultureInfo.InvariantCulture);
 #else
             var charBuffer = new char[bufferSize];
-            var quotientString = quotient.ToString();
+            var quotientString = quotient.ToString(CultureInfo.InvariantCulture);
             quotientString.CopyTo(0, charBuffer, 0, quotientString.Length);
             var charsWritten = quotientString.Length;
 #endif
@@ -179,7 +179,7 @@ internal static class QuantityValueJsonWriterExtensions
             } while (charsWritten < bufferSize);
 
             // failed to format the value as a decimal number
-            writer.WriteValue($"{numerator}/{denominator}");
+            writer.WriteValue(FormattableString.Invariant($"{numerator}/{denominator}"));
         }
     }
 }
