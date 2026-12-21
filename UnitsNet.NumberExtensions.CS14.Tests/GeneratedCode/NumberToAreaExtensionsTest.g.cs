@@ -29,8 +29,16 @@ namespace UnitsNet.Tests
             Assert.Equal(Area.FromAcres(2), 2.Acres);
 
         [Fact]
+        public void NumberToCircularMilsTest() =>
+            Assert.Equal(Area.FromCircularMils(2), 2.CircularMils);
+
+        [Fact]
         public void NumberToHectaresTest() =>
             Assert.Equal(Area.FromHectares(2), 2.Hectares);
+
+        [Fact]
+        public void NumberToKilocircularMilsTest() =>
+            Assert.Equal(Area.FromKilocircularMils(2), 2.KilocircularMils);
 
         [Fact]
         public void NumberToSquareCentimetersTest() =>

@@ -31,7 +31,14 @@ namespace UnitsNet.Units
         /// </summary>
         /// <remarks>https://en.wikipedia.org/wiki/Acre</remarks>
         Acre = 1,
+
+        /// <summary>
+        ///     The circular mil is defined as an area equal to a circle of 1 mil (.001 in) in diameter. It is primarily used as for giving the area of a electrical current carrying conductor.
+        /// </summary>
+        /// <remarks>It is most commonly used with the kilo prefix and commonly with the abbrevation MCM - Mille(thousand) Circular Mils</remarks>
+        CircularMil = 18,
         Hectare = 2,
+        KilocircularMil = 20,
         SquareCentimeter = 3,
         SquareDecimeter = 4,
         SquareFoot = 5,
