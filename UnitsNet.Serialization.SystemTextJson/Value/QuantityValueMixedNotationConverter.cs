@@ -107,10 +107,11 @@ public class QuantityValueMixedNotationConverter : JsonConverter<QuantityValue>
         if (value.TrySplit('/', out ReadOnlySpan<char> numeratorSpan, out ReadOnlySpan<char> denominatorSpan))
         {
 #if NET
-            if (BigInteger.TryParse(numeratorSpan, out BigInteger numerator) && BigInteger.TryParse(denominatorSpan, out BigInteger denominator))
+            if (BigInteger.TryParse(numeratorSpan, NumberStyles.Integer, CultureInfo.InvariantCulture, out BigInteger numerator) &&
+                BigInteger.TryParse(denominatorSpan, NumberStyles.Integer, CultureInfo.InvariantCulture, out BigInteger denominator))
 #else
-            if (BigInteger.TryParse(numeratorSpan.ToString(), out BigInteger numerator) &&
-                BigInteger.TryParse(denominatorSpan.ToString(), out BigInteger denominator))
+            if (BigInteger.TryParse(numeratorSpan.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out BigInteger numerator) &&
+                BigInteger.TryParse(denominatorSpan.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out BigInteger denominator))
 #endif
             {
                 quantityValue = QuantityValue.FromTerms(numerator, denominator);
@@ -146,25 +147,41 @@ public class QuantityValueMixedNotationConverter : JsonConverter<QuantityValue>
         if (!QuantityValue.HasNonDecimalFactors(denominator))
         {
 #if NET
-            writer.WriteValuesAsString(numerator, '/', denominator);
+            writer.WriteValuesAsString(numerator, '/', denominator, CultureInfo.InvariantCulture);
 #else
-            writer.WriteStringValues(numerator.ToString().AsSpan(), '/', denominator.ToString().AsSpan());
+            writer.WriteStringValues(numerator.ToString(CultureInfo.InvariantCulture).AsSpan(), '/', denominator.ToString(CultureInfo.InvariantCulture).AsSpan());
 #endif
             return;
         }
 
         var quotient = BigInteger.DivRem(numerator, denominator, out BigInteger remainder);
+        // Integer division truncates toward zero, so a negative value with magnitude < 1 has a zero quotient.
+        // Preserve the sign explicitly; taking the absolute remainder would otherwise drop it.
+        var writeNegativeSign = numerator.Sign < 0 && quotient.IsZero;
 
         // decimal number
         var bufferSize = StackAllocThreshold;
 #if NET
         Span<char> charBuffer = stackalloc char[bufferSize];
-        int charsWritten;
-        while (!quotient.TryFormat(charBuffer, out charsWritten))
+        var charsWritten = 0;
+        if (writeNegativeSign)
+        {
+            charBuffer[charsWritten++] = '-';
+        }
+
+        int quotientCharsWritten;
+        while (!quotient.TryFormat(charBuffer[charsWritten..], out quotientCharsWritten, provider: CultureInfo.InvariantCulture))
         {
             bufferSize *= 4;
             charBuffer = new char[bufferSize];
+            charsWritten = 0;
+            if (writeNegativeSign)
+            {
+                charBuffer[charsWritten++] = '-';
+            }
         }
+
+        charsWritten += quotientCharsWritten;
 
         if (charsWritten + 2 > bufferSize)
         {
@@ -174,16 +191,23 @@ public class QuantityValueMixedNotationConverter : JsonConverter<QuantityValue>
             charBuffer = extendedBuffer;
         }
 #else
-        var quotientString = quotient.ToString();
-        if (quotientString.Length + 2 > bufferSize)
+        var quotientString = quotient.ToString(CultureInfo.InvariantCulture);
+        var prefixLength = writeNegativeSign ? 1 : 0;
+        if (quotientString.Length + prefixLength + 2 > bufferSize)
         {
-            bufferSize = quotientString.Length * 2;
+            bufferSize = (quotientString.Length + prefixLength) * 2;
         }
 
         // Copy the quotient string into the char buffer
         Span<char> charBuffer = bufferSize <= StackAllocThreshold ? stackalloc char[bufferSize] : new char[bufferSize];
-        quotientString.AsSpan().CopyTo(charBuffer);
-        var charsWritten = quotientString.Length;
+        var charsWritten = 0;
+        if (writeNegativeSign)
+        {
+            charBuffer[charsWritten++] = '-';
+        }
+
+        quotientString.AsSpan().CopyTo(charBuffer.Slice(charsWritten));
+        charsWritten += quotientString.Length;
 #endif
 
         BigInteger ten = 10;
@@ -245,23 +269,33 @@ public class QuantityValueMixedNotationConverter : JsonConverter<QuantityValue>
                 }
                 else
                 {
-                    writer.WriteStringValue(numerator.ToString());
+                    writer.WriteStringValue(numerator.ToString(CultureInfo.InvariantCulture));
                 }
 
                 return;
         }
 
         var quotient = Math.DivRem(numerator, denominator, out var remainder);
+        // Integer division truncates toward zero, so a negative value with magnitude < 1 has a zero quotient.
+        // Preserve the sign explicitly; taking the absolute remainder would otherwise drop it.
+        var writeNegativeSign = numerator < 0 && quotient == 0;
 
         // decimal number
         const int bufferSize = 45;
         Span<char> charBuffer = stackalloc char[bufferSize];
+        var charsWritten = 0;
+        if (writeNegativeSign)
+        {
+            charBuffer[charsWritten++] = '-';
+        }
+
 #if NET
-        quotient.TryFormat(charBuffer, out var charsWritten);
+        quotient.TryFormat(charBuffer[charsWritten..], out var quotientCharsWritten, provider: CultureInfo.InvariantCulture);
+        charsWritten += quotientCharsWritten;
 #else
-        var quotientString = quotient.ToString();
-        quotientString.AsSpan().CopyTo(charBuffer);
-        var charsWritten = quotientString.Length;
+        var quotientString = quotient.ToString(CultureInfo.InvariantCulture);
+        quotientString.AsSpan().CopyTo(charBuffer.Slice(charsWritten));
+        charsWritten += quotientString.Length;
 #endif
         charBuffer[charsWritten++] = '.';
         remainder = Math.Abs(remainder);
@@ -290,15 +324,15 @@ public class QuantityValueMixedNotationConverter : JsonConverter<QuantityValue>
         // note: the following code is equivalent to the string interpolation:
         // writer.WriteStringValue($"{numerator}/{denominator}");
 #if NET
-        numerator.TryFormat(charBuffer, out var numeratorLength);
+        numerator.TryFormat(charBuffer, out var numeratorLength, provider: CultureInfo.InvariantCulture);
         charBuffer[numeratorLength] = '/';
-        denominator.TryFormat(charBuffer[(numeratorLength + 1)..], out var denominatorLength);
+        denominator.TryFormat(charBuffer[(numeratorLength + 1)..], out var denominatorLength, provider: CultureInfo.InvariantCulture);
         writer.WriteStringValue(charBuffer[..(numeratorLength + denominatorLength + 1)]);
 #else
-        ReadOnlySpan<char> numeratorSpan = numerator.ToString().AsSpan();
+        ReadOnlySpan<char> numeratorSpan = numerator.ToString(CultureInfo.InvariantCulture).AsSpan();
         numeratorSpan.CopyTo(charBuffer);
         charBuffer[numeratorSpan.Length] = '/';
-        ReadOnlySpan<char> denominatorSpan = denominator.ToString().AsSpan();
+        ReadOnlySpan<char> denominatorSpan = denominator.ToString(CultureInfo.InvariantCulture).AsSpan();
         denominatorSpan.CopyTo(charBuffer.Slice(numeratorSpan.Length + 1));
         writer.WriteStringValue(charBuffer.Slice(0, numeratorSpan.Length + denominatorSpan.Length + 1));
 #endif
