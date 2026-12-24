@@ -1,11 +1,13 @@
 // Licensed under MIT No Attribution, see LICENSE file at the root.
 // Copyright 2013 Andreas Gullberg Larsen (andreas.larsen84@gmail.com). Maintained at https://github.com/angularsen/UnitsNet.
 
+using System.Globalization;
 using System.Numerics;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using JetBrains.Annotations;
 using UnitsNet.Serialization.SystemTextJson.Value;
+using UnitsNet.Units;
 
 namespace UnitsNet.Serialization.SystemTextJson.Tests.Value;
 
@@ -394,5 +396,199 @@ public class QuantityValueMixedNotationConverterTests
         // Assert
         Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<double>(json, options));
         Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<QuantityValue>(json, options));
+    }
+
+    [Theory]
+    [InlineData("0", 0)]
+    [InlineData("-42", -42)]
+    [InlineData("42", 42)]
+    public void Serialize_WholeNumber_IncludingZeroAndNegative_ReturnsTheExpectedValue(string json, int value)
+    {
+        JsonSerializerOptions options = CreateOptions();
+
+        var result = JsonSerializer.Serialize((QuantityValue)value, options);
+
+        Assert.Equal(json, result);
+        Assert.Equal((QuantityValue)value, JsonSerializer.Deserialize<QuantityValue>(result, options));
+    }
+
+    [Theory]
+    [InlineData("4.25", "4.25")]
+    [InlineData("-4.25", "-4.25")]
+    [InlineData("0.5", "0.5")]
+    [InlineData("-0.5", "-0.5")]
+    [InlineData("-0.125", "-0.125")]
+    [InlineData("-1.2", "-1.2")]
+    public void Serialize_TerminatingDecimal_PreservesSignAndRoundTrips(string valueText, string json)
+    {
+        QuantityValue value = QuantityValue.Parse(valueText, CultureInfo.InvariantCulture);
+        JsonSerializerOptions options = CreateOptions();
+
+        var result = JsonSerializer.Serialize(value, options);
+
+        Assert.Equal(json, result);
+        Assert.Equal(value, JsonSerializer.Deserialize<QuantityValue>(result, options));
+    }
+
+    [Fact]
+    public void Serialize_NegativeHalf_FromTerms_ReturnsNegativeDecimal()
+    {
+        // Arrange: -1/2 is the regression case where integer division yields a zero quotient
+        const string json = "-0.5";
+        var value = QuantityValue.FromTerms(-1, 2);
+        JsonSerializerOptions options = CreateOptions();
+
+        // Act
+        var result = JsonSerializer.Serialize(value, options);
+
+        // Assert
+        Assert.Equal(json, result);
+        Assert.Equal(value, JsonSerializer.Deserialize<QuantityValue>(result, options));
+    }
+
+    [Fact]
+    public void Serialize_NegativeTerminatingDecimal_AsString_ReturnsTheExpectedValue()
+    {
+        const string json = """
+                            "-0.5"
+                            """;
+        var value = QuantityValue.FromTerms(-1, 2);
+        JsonSerializerOptions options = CreateOptions();
+        options.NumberHandling = JsonNumberHandling.WriteAsString;
+
+        var result = JsonSerializer.Serialize(value, options);
+
+        Assert.Equal(json, result);
+        JsonSerializerOptions readOptions = CreateOptions();
+        readOptions.NumberHandling = JsonNumberHandling.AllowReadingFromString;
+        Assert.Equal(value, JsonSerializer.Deserialize<QuantityValue>(result, readOptions));
+    }
+
+    [Theory]
+    [InlineData(1, 3, "\"1/3\"")]
+    [InlineData(-1, 3, "\"-1/3\"")]
+    [InlineData(-2, 3, "\"-2/3\"")]
+    public void Serialize_NonTerminatingDecimal_PreservesSignAndRoundTrips(int numerator, int denominator, string json)
+    {
+        var value = QuantityValue.FromTerms(numerator, denominator);
+        JsonSerializerOptions options = CreateOptions();
+
+        var result = JsonSerializer.Serialize(value, options);
+
+        Assert.Equal(json, result);
+        Assert.Equal(value, JsonSerializer.Deserialize<QuantityValue>(result, options));
+    }
+
+    [Fact]
+    public void Serialize_VeryLargeNegativeDecimalNumber_PreservesSignAndRoundTrips()
+    {
+        // Arrange: large terms take the BigInteger path; magnitude < 1 so the quotient is zero
+        var value = QuantityValue.FromPowerOfTen(-42, -514);
+        var json = $"-0.{new string(Enumerable.Repeat('0', 512).ToArray())}42";
+        JsonSerializerOptions options = CreateOptions();
+
+        var result = JsonSerializer.Serialize(value, options);
+
+        Assert.Equal(json, result);
+        Assert.Equal(value, JsonSerializer.Deserialize<QuantityValue>(result, options));
+    }
+
+    [Fact]
+    public void Serialize_VeryLargeNegativeWholeAndFractionalValue_PreservesSignAndRoundTrips()
+    {
+        var value = QuantityValue.FromTerms(-42 - BigInteger.Pow(10, 512), 10);
+        var json = $"-1{new string(Enumerable.Repeat('0', 510).ToArray())}4.2";
+        JsonSerializerOptions options = CreateOptions();
+
+        var result = JsonSerializer.Serialize(value, options);
+
+        Assert.Equal(json, result);
+        Assert.Equal(value, JsonSerializer.Deserialize<QuantityValue>(result, options));
+    }
+
+    [Theory]
+    [InlineData(511)]
+    [InlineData(512)]
+    [InlineData(-510)]
+    public void Serialize_NegativeFractionalWithLargeExponent_PreservesSignAndRoundTrips(int exponent)
+    {
+        var value = QuantityValue.FromPowerOfTen(-1, 3, exponent);
+        var (numerator, denominator) = QuantityValue.Reduce(value);
+        var json = FormattableString.Invariant($"\"{numerator}/{denominator}\"");
+        JsonSerializerOptions options = CreateOptions();
+
+        var result = JsonSerializer.Serialize(value, options);
+
+        Assert.Equal(json, result);
+        Assert.Equal(value, JsonSerializer.Deserialize<QuantityValue>(result, options));
+    }
+
+    [Fact]
+    public void Deserialize_NegativeDecimalAndFraction_ReturnsTheExpectedValue()
+    {
+        JsonSerializerOptions options = CreateOptions();
+
+        Assert.Equal(QuantityValue.Parse("-4.2", CultureInfo.InvariantCulture), JsonSerializer.Deserialize<QuantityValue>("-4.2", options));
+        Assert.Equal(QuantityValue.FromTerms(-1, 3), JsonSerializer.Deserialize<QuantityValue>("\"-1/3\"", options));
+        Assert.Equal(QuantityValue.Zero, JsonSerializer.Deserialize<QuantityValue>("0", options));
+        Assert.Equal(QuantityValue.Parse("-0.5", CultureInfo.InvariantCulture), JsonSerializer.Deserialize<QuantityValue>("-0.5", options));
+    }
+
+    [Fact]
+    public void Serialize_NegativeMass_WithAbbreviatedMixedNotationConverter_RoundTrips()
+    {
+        var options = new JsonSerializerOptions();
+        options.Converters.Add(new AbbreviatedQuantityConverter(QuantityValueMixedNotationConverter.Default));
+        var value = Mass.FromMilligrams(QuantityValue.FromTerms(-1, 2));
+
+        var json = JsonSerializer.Serialize(value, options);
+        Mass result = JsonSerializer.Deserialize<Mass>(json, options);
+
+        Assert.Contains("\"Value\":-0.5", json);
+        Assert.Equal(value, result);
+        Assert.Equal(MassUnit.Milligram, result.Unit);
+    }
+
+    [Fact]
+    public void Serialize_CustomNegativeSignCulture_WritesInvariantJsonAndRoundTrips()
+    {
+        CultureInfo previous = CultureInfo.CurrentCulture;
+        try
+        {
+            var culture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+            culture.NumberFormat.NegativeSign = "\u061c-";
+            CultureInfo.CurrentCulture = culture;
+
+            JsonSerializerOptions options = CreateOptions();
+
+            QuantityValue decimalValue = QuantityValue.Parse("-1.2", CultureInfo.InvariantCulture);
+            var decimalJson = JsonSerializer.Serialize(decimalValue, options);
+            Assert.DoesNotContain("\u061c", decimalJson, StringComparison.Ordinal);
+            Assert.Equal("-1.2", decimalJson);
+            Assert.Equal(decimalValue, JsonSerializer.Deserialize<QuantityValue>(decimalJson, options));
+
+            var halfValue = QuantityValue.FromTerms(-1, 2);
+            var halfJson = JsonSerializer.Serialize(halfValue, options);
+            Assert.DoesNotContain("\u061c", halfJson, StringComparison.Ordinal);
+            Assert.Equal("-0.5", halfJson);
+            Assert.Equal(halfValue, JsonSerializer.Deserialize<QuantityValue>(halfJson, options));
+
+            var fractionValue = QuantityValue.FromTerms(-1, 3);
+            var fractionJson = JsonSerializer.Serialize(fractionValue, options);
+            Assert.DoesNotContain("\u061c", fractionJson, StringComparison.Ordinal);
+            Assert.Equal("\"-1/3\"", fractionJson);
+            Assert.Equal(fractionValue, JsonSerializer.Deserialize<QuantityValue>(fractionJson, options));
+            Assert.Equal(fractionValue, JsonSerializer.Deserialize<QuantityValue>("\"-1/3\"", options));
+
+            var largeValue = QuantityValue.FromPowerOfTen(-42, -514);
+            var largeJson = JsonSerializer.Serialize(largeValue, options);
+            Assert.DoesNotContain("\u061c", largeJson, StringComparison.Ordinal);
+            Assert.StartsWith("-0.", largeJson);
+            Assert.Equal(largeValue, JsonSerializer.Deserialize<QuantityValue>(largeJson, options));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previous;
+        }
     }
 }

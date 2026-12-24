@@ -71,16 +71,32 @@ internal static class QuantityValueJsonWriterExtensions
 
         // decimal number
         var quotient = BigInteger.DivRem(numerator, denominator, out BigInteger remainder);
+        // Integer division truncates toward zero, so a negative value with magnitude < 1 has a zero quotient.
+        // Preserve the sign explicitly; taking the absolute remainder would otherwise drop it.
+        var writeNegativeSign = numerator.Sign < 0 && quotient.IsZero;
 
 #if NET
             var bufferSize = 512;
             Span<char> charBuffer = stackalloc char[bufferSize];
-            int charsWritten;
-            while (!quotient.TryFormat(charBuffer, out charsWritten))
+            var charsWritten = 0;
+            if (writeNegativeSign)
+            {
+                charBuffer[charsWritten++] = '-';
+            }
+
+            int quotientCharsWritten;
+            while (!quotient.TryFormat(charBuffer[charsWritten..], out quotientCharsWritten))
             {
                 bufferSize *= 4;
                 charBuffer = new char[bufferSize];
+                charsWritten = 0;
+                if (writeNegativeSign)
+                {
+                    charBuffer[charsWritten++] = '-';
+                }
             }
+
+            charsWritten += quotientCharsWritten;
 
             if (charsWritten + 2 > bufferSize)
             {
@@ -111,7 +127,13 @@ internal static class QuantityValueJsonWriterExtensions
             writer.WriteRawValue(new string(charBuffer[..charsWritten]));
 #else
         // decimal number
-        StringBuilder sb = new StringBuilder(quotient.ToString()).Append('.');
+        StringBuilder sb = new StringBuilder();
+        if (writeNegativeSign)
+        {
+            sb.Append('-');
+        }
+
+        sb.Append(quotient.ToString()).Append('.');
         BigInteger ten = 10;
         remainder = BigInteger.Abs(remainder);
         do
@@ -147,18 +169,32 @@ internal static class QuantityValueJsonWriterExtensions
             }
 
             var quotient = Math.DivRem(numerator, denominator, out var remainder);
+            // Integer division truncates toward zero, so a negative value with magnitude < 1 has a zero quotient.
+            // Preserve the sign explicitly; taking the absolute remainder would otherwise drop it.
+            var writeNegativeSign = numerator < 0 && quotient == 0;
 
             // decimal number
             const int bufferSize = 45;
+            var charsWritten = 0;
 #if NET
                 Span<char> charBuffer = stackalloc char[bufferSize];
+                if (writeNegativeSign)
+                {
+                    charBuffer[charsWritten++] = '-';
+                }
 
-                quotient.TryFormat(charBuffer, out var charsWritten);
+                quotient.TryFormat(charBuffer[charsWritten..], out var quotientCharsWritten);
+                charsWritten += quotientCharsWritten;
 #else
             var charBuffer = new char[bufferSize];
+            if (writeNegativeSign)
+            {
+                charBuffer[charsWritten++] = '-';
+            }
+
             var quotientString = quotient.ToString();
-            quotientString.CopyTo(0, charBuffer, 0, quotientString.Length);
-            var charsWritten = quotientString.Length;
+            quotientString.CopyTo(0, charBuffer, charsWritten, quotientString.Length);
+            charsWritten += quotientString.Length;
 #endif
             charBuffer[charsWritten++] = '.';
             remainder = Math.Abs(remainder);

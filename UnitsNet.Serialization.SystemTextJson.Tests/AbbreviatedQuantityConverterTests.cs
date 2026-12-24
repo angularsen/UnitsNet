@@ -50,6 +50,20 @@ public class AbbreviatedQuantityConverterTests
     }
 
     [Fact]
+    public void Serializing_NegativeHalf_WithMixedNotationConverter_RoundTrips()
+    {
+        var expected = Mass.FromMilligrams(QuantityValue.FromTerms(-1, 2));
+        var options = new JsonSerializerOptions();
+        options.Converters.Add(new AbbreviatedQuantityConverter(QuantityValueMixedNotationConverter.Default));
+
+        var actualJson = JsonSerializer.Serialize(expected, options);
+        Mass result = JsonSerializer.Deserialize<Mass>(actualJson, options);
+
+        Assert.Contains("\"Value\":-0.5", actualJson);
+        Assert.Equal(expected, result);
+    }
+
+    [Fact]
     public void CreateConverter_InvalidType_ReturnsNull()
     {
         // Arrange
