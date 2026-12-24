@@ -283,6 +283,17 @@ public class AbbreviatedUnitsConverterWithRoundTripFormatOptionsTests : JsonNetS
         var result = SerializeObject(value);
 
         Assert.Equal(expectedJson, result);
+    }
+
+    [Fact]
+    public void Serialize_LargeNegativeWholeAndFractionalValue_RoundTrips()
+    {
+        // Json.NET ReadAsString() on .NET Framework 4.8 throws JsonReaderException for a
+        // number with 512 digits before the decimal point, so round-trip a smaller BigInteger.
+        var value = Mass.FromMilligrams(QuantityValue.FromTerms(-42 - BigInteger.Pow(10, 308), 10));
+
+        var result = SerializeObject(value);
+
         Assert.Equal(value, DeserializeObject<Mass>(result));
     }
 

@@ -514,9 +514,7 @@ public class QuantityValueMixedNotationConverterTests
     {
         var value = QuantityValue.FromPowerOfTen(-1, 3, exponent);
         var (numerator, denominator) = QuantityValue.Reduce(value);
-        var json = $"""
-                    "{numerator}/{denominator}"
-                    """;
+        var json = FormattableString.Invariant($"\"{numerator}/{denominator}\"");
         JsonSerializerOptions options = CreateOptions();
 
         var result = JsonSerializer.Serialize(value, options);
