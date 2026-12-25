@@ -73,7 +73,11 @@ internal static class QuantityValueJsonReaderExtensions
         {
             if (value.TrySplit('/', out ReadOnlySpan<char> numeratorSpan, out ReadOnlySpan<char> denominatorSpan))
             {
-                if (BigInteger.TryParse(numeratorSpan, out BigInteger numerator) && BigInteger.TryParse(denominatorSpan, out BigInteger denominator))
+                // Older payloads used the current culture's signs for fractions.
+                if ((BigInteger.TryParse(numeratorSpan, NumberStyles.Integer, CultureInfo.InvariantCulture, out BigInteger numerator) &&
+                     BigInteger.TryParse(denominatorSpan, NumberStyles.Integer, CultureInfo.InvariantCulture, out BigInteger denominator)) ||
+                    (BigInteger.TryParse(numeratorSpan, NumberStyles.Integer, CultureInfo.CurrentCulture, out numerator) &&
+                     BigInteger.TryParse(denominatorSpan, NumberStyles.Integer, CultureInfo.CurrentCulture, out denominator)))
                 {
                     quantityValue = QuantityValue.FromTerms(numerator, denominator);
                     return true;
@@ -89,7 +93,11 @@ internal static class QuantityValueJsonReaderExtensions
                 var ranges = valueToken.Split('/');
                 if (ranges.Length == 2)
                 {
-                    if (BigInteger.TryParse(ranges[0], out BigInteger numerator) && BigInteger.TryParse(ranges[1], out BigInteger denominator))
+                    // Older payloads used the current culture's signs for fractions.
+                    if ((BigInteger.TryParse(ranges[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out BigInteger numerator) &&
+                         BigInteger.TryParse(ranges[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out BigInteger denominator)) ||
+                        (BigInteger.TryParse(ranges[0], NumberStyles.Integer, CultureInfo.CurrentCulture, out numerator) &&
+                         BigInteger.TryParse(ranges[1], NumberStyles.Integer, CultureInfo.CurrentCulture, out denominator)))
                     {
                         quantityValue = QuantityValue.FromTerms(numerator, denominator);
                         return true;

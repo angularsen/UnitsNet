@@ -33,6 +33,20 @@ public class AbbreviatedUnitsConverterWithRoundTripFormatOptionsTests : JsonNetS
 
             Assert.DoesNotContain("\u061c", payload, StringComparison.Ordinal);
             Assert.Equal(quantity, DeserializeObject<Mass>(payload));
+
+            CheckFraction(QuantityValue.FromTerms(-1, 3), "-1/3");
+            CheckFraction(QuantityValue.FromPowerOfTen(-1, 3, 25), "-10000000000000000000000000/3");
+
+            void CheckFraction(QuantityValue value, string expected)
+            {
+                var mass = Mass.FromMilligrams(value);
+                var json = SerializeObject(mass);
+                Assert.Equal($$"""{"Value":"{{expected}}","Unit":"mg","Type":"Mass"}""", json);
+                Assert.Equal(mass, DeserializeObject<Mass>(json));
+
+                var localizedJson = json.Replace("-", culture.NumberFormat.NegativeSign);
+                Assert.Equal(mass, DeserializeObject<Mass>(localizedJson));
+            }
         }
         finally
         {
