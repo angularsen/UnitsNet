@@ -338,7 +338,7 @@
         {
           "Culture": "en-US",
           "Abbreviations": [ "cmil" ],
-          "AbbreviationsForPrefixes": { "Kilo": [ "MCM", "kcmil" ] }
+          "AbbreviationsForPrefixes": { "Kilo": [ "kcmil", "MCM" ] }
         }
       ]
     }
