@@ -232,7 +232,7 @@
           "Culture": "en-US",
           "Abbreviations": [ "ft² (US)" ]
         },
-		{
+        {
           "Culture": "ru-RU",
           "Abbreviations": [ "фут² (US)" ]
         }
@@ -308,6 +308,9 @@
       "PluralName": "SquareNauticalMiles",
       "FromUnitToBaseFunc": "{x} * 3429904",
       "FromBaseToUnitFunc": "{x} / 3429904",
+      "BaseUnits": {
+        "L": "NauticalMile"
+      },
       "Localization": [
         {
           "Culture": "en-US",
@@ -320,6 +323,22 @@
         {
           "Culture": "zh-CN",
           "Abbreviations": [ "平方海里" ]
+        }
+      ]
+    },
+    {
+      "SingularName": "CircularMil",
+      "PluralName": "CircularMils",
+      "XmlDocSummary": "A circular mil is the area of a circle one mil (0.001 inch) in diameter. It is used to measure the cross-sectional area of electrical conductors.",
+      "XmlDocRemarks": "One kilocircular mil (kcmil), also written as MCM, equals 1,000 circular mils.",
+      "FromUnitToBaseFunc": "{x} * ((Math.PI / 4.0) * 6.4516e-10)",
+      "FromBaseToUnitFunc": "{x} / ((Math.PI / 4.0) * 6.4516e-10)",
+      "Prefixes": [ "Kilo" ],
+      "Localization": [
+        {
+          "Culture": "en-US",
+          "Abbreviations": [ "cmil" ],
+          "AbbreviationsForPrefixes": { "Kilo": [ "kcmil", "MCM" ] }
         }
       ]
     }

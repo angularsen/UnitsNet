@@ -141,8 +141,14 @@ namespace UnitsNet
                 yield return new (AreaUnit.Acre, "Acre", "Acres", BaseUnits.Undefined,
                      new QuantityValue(78125, 316160658)
                 );
+                yield return new (AreaUnit.CircularMil, "CircularMil", "CircularMils", BaseUnits.Undefined,
+                     new QuantityValue(QuantityValue.PowerOfTen(29), new BigInteger(13) * new BigInteger(3897749839211520869))
+                );
                 yield return new (AreaUnit.Hectare, "Hectare", "Hectares", BaseUnits.Undefined,
                      new QuantityValue(1, 10000)
+                );
+                yield return new (AreaUnit.KilocircularMil, "KilocircularMil", "KilocircularMils", BaseUnits.Undefined,
+                     new QuantityValue(QuantityValue.PowerOfTen(26), new BigInteger(13) * new BigInteger(3897749839211520869))
                 );
                 yield return new (AreaUnit.SquareCentimeter, "SquareCentimeter", "SquareCentimeters", new BaseUnits(length: LengthUnit.Centimeter),
                      10000
@@ -169,7 +175,7 @@ namespace UnitsNet
                 yield return new (AreaUnit.SquareMillimeter, "SquareMillimeter", "SquareMillimeters", new BaseUnits(length: LengthUnit.Millimeter),
                      1000000
                 );
-                yield return new (AreaUnit.SquareNauticalMile, "SquareNauticalMile", "SquareNauticalMiles", BaseUnits.Undefined,
+                yield return new (AreaUnit.SquareNauticalMile, "SquareNauticalMile", "SquareNauticalMiles", new BaseUnits(length: LengthUnit.NauticalMile),
                      new QuantityValue(1, 3429904)
                 );
                 yield return new (AreaUnit.SquareYard, "SquareYard", "SquareYards", new BaseUnits(length: LengthUnit.Yard),
@@ -286,9 +292,19 @@ namespace UnitsNet
         public QuantityValue Acres => this.As(AreaUnit.Acre);
 
         /// <summary>
+        ///     Gets a <see cref="QuantityValue"/> value of this quantity converted into <see cref="AreaUnit.CircularMil"/>
+        /// </summary>
+        public QuantityValue CircularMils => this.As(AreaUnit.CircularMil);
+
+        /// <summary>
         ///     Gets a <see cref="QuantityValue"/> value of this quantity converted into <see cref="AreaUnit.Hectare"/>
         /// </summary>
         public QuantityValue Hectares => this.As(AreaUnit.Hectare);
+
+        /// <summary>
+        ///     Gets a <see cref="QuantityValue"/> value of this quantity converted into <see cref="AreaUnit.KilocircularMil"/>
+        /// </summary>
+        public QuantityValue KilocircularMils => this.As(AreaUnit.KilocircularMil);
 
         /// <summary>
         ///     Gets a <see cref="QuantityValue"/> value of this quantity converted into <see cref="AreaUnit.SquareCentimeter"/>
@@ -388,11 +404,27 @@ namespace UnitsNet
         }
 
         /// <summary>
+        ///     Creates a <see cref="Area"/> from <see cref="AreaUnit.CircularMil"/>.
+        /// </summary>
+        public static Area FromCircularMils(QuantityValue value)
+        {
+            return new Area(value, AreaUnit.CircularMil);
+        }
+
+        /// <summary>
         ///     Creates a <see cref="Area"/> from <see cref="AreaUnit.Hectare"/>.
         /// </summary>
         public static Area FromHectares(QuantityValue value)
         {
             return new Area(value, AreaUnit.Hectare);
+        }
+
+        /// <summary>
+        ///     Creates a <see cref="Area"/> from <see cref="AreaUnit.KilocircularMil"/>.
+        /// </summary>
+        public static Area FromKilocircularMils(QuantityValue value)
+        {
+            return new Area(value, AreaUnit.KilocircularMil);
         }
 
         /// <summary>

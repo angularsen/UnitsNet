@@ -43,6 +43,17 @@ namespace UnitsNet.NumberExtensions.NumberToArea
             => Area.FromAcres(value.ToQuantityValue());
 #endif
 
+        /// <inheritdoc cref="Area.FromCircularMils(QuantityValue)" />
+        public static Area CircularMils<T>(this T value)
+            where T : notnull
+#if NET7_0_OR_GREATER
+            , INumber<T>
+            => Area.FromCircularMils(QuantityValue.CreateChecked(value));
+#else
+            , IConvertible
+            => Area.FromCircularMils(value.ToQuantityValue());
+#endif
+
         /// <inheritdoc cref="Area.FromHectares(QuantityValue)" />
         public static Area Hectares<T>(this T value)
             where T : notnull
@@ -52,6 +63,17 @@ namespace UnitsNet.NumberExtensions.NumberToArea
 #else
             , IConvertible
             => Area.FromHectares(value.ToQuantityValue());
+#endif
+
+        /// <inheritdoc cref="Area.FromKilocircularMils(QuantityValue)" />
+        public static Area KilocircularMils<T>(this T value)
+            where T : notnull
+#if NET7_0_OR_GREATER
+            , INumber<T>
+            => Area.FromKilocircularMils(QuantityValue.CreateChecked(value));
+#else
+            , IConvertible
+            => Area.FromKilocircularMils(value.ToQuantityValue());
 #endif
 
         /// <inheritdoc cref="Area.FromSquareCentimeters(QuantityValue)" />
