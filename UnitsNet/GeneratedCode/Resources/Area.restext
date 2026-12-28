@@ -1,7 +1,7 @@
 Acres=ac
 CircularMils=cmil
 Hectares=ha
-KilocircularMils=MCM,kcmil
+KilocircularMils=kcmil,MCM
 SquareCentimeters=cm²
 SquareDecimeters=dm²
 SquareFeet=ft²

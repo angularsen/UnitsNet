@@ -329,8 +329,8 @@
     {
       "SingularName": "CircularMil",
       "PluralName": "CircularMils",
-      "XmlDocSummary": "The circular mil is defined as an area equal to a circle of 1 mil (.001 in) in diameter. It is primarily used as for giving the area of a electrical current carrying conductor.",
-      "XmlDocRemarks": "It is most commonly used with the kilo prefix and commonly with the abbrevation MCM - Mille(thousand) Circular Mils",
+      "XmlDocSummary": "A circular mil is the area of a circle one mil (0.001 inch) in diameter. It is used to measure the cross-sectional area of electrical conductors.",
+      "XmlDocRemarks": "One kilocircular mil (kcmil), also written as MCM, equals 1,000 circular mils.",
       "FromUnitToBaseFunc": "{x} * ((Math.PI / 4.0) * 6.4516e-10)",
       "FromBaseToUnitFunc": "{x} / ((Math.PI / 4.0) * 6.4516e-10)",
       "Prefixes": [ "Kilo" ],

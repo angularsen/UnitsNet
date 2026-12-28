@@ -382,8 +382,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "4.2 ac", AreaUnit.Acre, 4.2)]
         [InlineData("en-US", "4.2 cmil", AreaUnit.CircularMil, 4.2)]
         [InlineData("en-US", "4.2 ha", AreaUnit.Hectare, 4.2)]
-        [InlineData("en-US", "4.2 MCM", AreaUnit.KilocircularMil, 4.2)]
         [InlineData("en-US", "4.2 kcmil", AreaUnit.KilocircularMil, 4.2)]
+        [InlineData("en-US", "4.2 MCM", AreaUnit.KilocircularMil, 4.2)]
         [InlineData("en-US", "4.2 cm²", AreaUnit.SquareCentimeter, 4.2)]
         [InlineData("en-US", "4.2 dm²", AreaUnit.SquareDecimeter, 4.2)]
         [InlineData("en-US", "4.2 ft²", AreaUnit.SquareFoot, 4.2)]
@@ -440,8 +440,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "4.2 ac", AreaUnit.Acre, 4.2)]
         [InlineData("en-US", "4.2 cmil", AreaUnit.CircularMil, 4.2)]
         [InlineData("en-US", "4.2 ha", AreaUnit.Hectare, 4.2)]
-        [InlineData("en-US", "4.2 MCM", AreaUnit.KilocircularMil, 4.2)]
         [InlineData("en-US", "4.2 kcmil", AreaUnit.KilocircularMil, 4.2)]
+        [InlineData("en-US", "4.2 MCM", AreaUnit.KilocircularMil, 4.2)]
         [InlineData("en-US", "4.2 cm²", AreaUnit.SquareCentimeter, 4.2)]
         [InlineData("en-US", "4.2 dm²", AreaUnit.SquareDecimeter, 4.2)]
         [InlineData("en-US", "4.2 ft²", AreaUnit.SquareFoot, 4.2)]
@@ -498,8 +498,8 @@ namespace UnitsNet.Tests
         [InlineData("ac", AreaUnit.Acre)]
         [InlineData("cmil", AreaUnit.CircularMil)]
         [InlineData("ha", AreaUnit.Hectare)]
-        [InlineData("MCM", AreaUnit.KilocircularMil)]
         [InlineData("kcmil", AreaUnit.KilocircularMil)]
+        [InlineData("MCM", AreaUnit.KilocircularMil)]
         [InlineData("cm²", AreaUnit.SquareCentimeter)]
         [InlineData("dm²", AreaUnit.SquareDecimeter)]
         [InlineData("ft²", AreaUnit.SquareFoot)]
@@ -524,8 +524,8 @@ namespace UnitsNet.Tests
         [InlineData("ac", AreaUnit.Acre)]
         [InlineData("cmil", AreaUnit.CircularMil)]
         [InlineData("ha", AreaUnit.Hectare)]
-        [InlineData("MCM", AreaUnit.KilocircularMil)]
         [InlineData("kcmil", AreaUnit.KilocircularMil)]
+        [InlineData("MCM", AreaUnit.KilocircularMil)]
         [InlineData("cm²", AreaUnit.SquareCentimeter)]
         [InlineData("dm²", AreaUnit.SquareDecimeter)]
         [InlineData("ft²", AreaUnit.SquareFoot)]
@@ -550,8 +550,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "ac", AreaUnit.Acre)]
         [InlineData("en-US", "cmil", AreaUnit.CircularMil)]
         [InlineData("en-US", "ha", AreaUnit.Hectare)]
-        [InlineData("en-US", "MCM", AreaUnit.KilocircularMil)]
         [InlineData("en-US", "kcmil", AreaUnit.KilocircularMil)]
+        [InlineData("en-US", "MCM", AreaUnit.KilocircularMil)]
         [InlineData("en-US", "cm²", AreaUnit.SquareCentimeter)]
         [InlineData("en-US", "dm²", AreaUnit.SquareDecimeter)]
         [InlineData("en-US", "ft²", AreaUnit.SquareFoot)]
@@ -600,8 +600,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "ac", AreaUnit.Acre)]
         [InlineData("en-US", "cmil", AreaUnit.CircularMil)]
         [InlineData("en-US", "ha", AreaUnit.Hectare)]
-        [InlineData("en-US", "MCM", AreaUnit.KilocircularMil)]
         [InlineData("en-US", "kcmil", AreaUnit.KilocircularMil)]
+        [InlineData("en-US", "MCM", AreaUnit.KilocircularMil)]
         [InlineData("en-US", "cm²", AreaUnit.SquareCentimeter)]
         [InlineData("en-US", "dm²", AreaUnit.SquareDecimeter)]
         [InlineData("en-US", "ft²", AreaUnit.SquareFoot)]
@@ -656,8 +656,8 @@ namespace UnitsNet.Tests
         [InlineData("ac", AreaUnit.Acre)]
         [InlineData("cmil", AreaUnit.CircularMil)]
         [InlineData("ha", AreaUnit.Hectare)]
-        [InlineData("MCM", AreaUnit.KilocircularMil)]
         [InlineData("kcmil", AreaUnit.KilocircularMil)]
+        [InlineData("MCM", AreaUnit.KilocircularMil)]
         [InlineData("cm²", AreaUnit.SquareCentimeter)]
         [InlineData("dm²", AreaUnit.SquareDecimeter)]
         [InlineData("ft²", AreaUnit.SquareFoot)]
@@ -682,8 +682,8 @@ namespace UnitsNet.Tests
         [InlineData("ac", AreaUnit.Acre)]
         [InlineData("cmil", AreaUnit.CircularMil)]
         [InlineData("ha", AreaUnit.Hectare)]
-        [InlineData("MCM", AreaUnit.KilocircularMil)]
         [InlineData("kcmil", AreaUnit.KilocircularMil)]
+        [InlineData("MCM", AreaUnit.KilocircularMil)]
         [InlineData("cm²", AreaUnit.SquareCentimeter)]
         [InlineData("dm²", AreaUnit.SquareDecimeter)]
         [InlineData("ft²", AreaUnit.SquareFoot)]
@@ -708,8 +708,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "ac", AreaUnit.Acre)]
         [InlineData("en-US", "cmil", AreaUnit.CircularMil)]
         [InlineData("en-US", "ha", AreaUnit.Hectare)]
-        [InlineData("en-US", "MCM", AreaUnit.KilocircularMil)]
         [InlineData("en-US", "kcmil", AreaUnit.KilocircularMil)]
+        [InlineData("en-US", "MCM", AreaUnit.KilocircularMil)]
         [InlineData("en-US", "cm²", AreaUnit.SquareCentimeter)]
         [InlineData("en-US", "dm²", AreaUnit.SquareDecimeter)]
         [InlineData("en-US", "ft²", AreaUnit.SquareFoot)]
@@ -758,8 +758,8 @@ namespace UnitsNet.Tests
         [InlineData("en-US", "ac", AreaUnit.Acre)]
         [InlineData("en-US", "cmil", AreaUnit.CircularMil)]
         [InlineData("en-US", "ha", AreaUnit.Hectare)]
-        [InlineData("en-US", "MCM", AreaUnit.KilocircularMil)]
         [InlineData("en-US", "kcmil", AreaUnit.KilocircularMil)]
+        [InlineData("en-US", "MCM", AreaUnit.KilocircularMil)]
         [InlineData("en-US", "cm²", AreaUnit.SquareCentimeter)]
         [InlineData("en-US", "dm²", AreaUnit.SquareDecimeter)]
         [InlineData("en-US", "ft²", AreaUnit.SquareFoot)]
@@ -814,7 +814,7 @@ namespace UnitsNet.Tests
         [InlineData("en-US", AreaUnit.Acre, "ac")]
         [InlineData("en-US", AreaUnit.CircularMil, "cmil")]
         [InlineData("en-US", AreaUnit.Hectare, "ha")]
-        [InlineData("en-US", AreaUnit.KilocircularMil, "MCM")]
+        [InlineData("en-US", AreaUnit.KilocircularMil, "kcmil")]
         [InlineData("en-US", AreaUnit.SquareCentimeter, "cm²")]
         [InlineData("en-US", AreaUnit.SquareDecimeter, "dm²")]
         [InlineData("en-US", AreaUnit.SquareFoot, "ft²")]
@@ -1126,7 +1126,7 @@ namespace UnitsNet.Tests
             Assert.Equal("1 ac", new Area(1, AreaUnit.Acre).ToString());
             Assert.Equal("1 cmil", new Area(1, AreaUnit.CircularMil).ToString());
             Assert.Equal("1 ha", new Area(1, AreaUnit.Hectare).ToString());
-            Assert.Equal("1 MCM", new Area(1, AreaUnit.KilocircularMil).ToString());
+            Assert.Equal("1 kcmil", new Area(1, AreaUnit.KilocircularMil).ToString());
             Assert.Equal("1 cm²", new Area(1, AreaUnit.SquareCentimeter).ToString());
             Assert.Equal("1 dm²", new Area(1, AreaUnit.SquareDecimeter).ToString());
             Assert.Equal("1 ft²", new Area(1, AreaUnit.SquareFoot).ToString());
@@ -1150,7 +1150,7 @@ namespace UnitsNet.Tests
             Assert.Equal("1 ac", new Area(1, AreaUnit.Acre).ToString(swedishCulture));
             Assert.Equal("1 cmil", new Area(1, AreaUnit.CircularMil).ToString(swedishCulture));
             Assert.Equal("1 ha", new Area(1, AreaUnit.Hectare).ToString(swedishCulture));
-            Assert.Equal("1 MCM", new Area(1, AreaUnit.KilocircularMil).ToString(swedishCulture));
+            Assert.Equal("1 kcmil", new Area(1, AreaUnit.KilocircularMil).ToString(swedishCulture));
             Assert.Equal("1 cm²", new Area(1, AreaUnit.SquareCentimeter).ToString(swedishCulture));
             Assert.Equal("1 dm²", new Area(1, AreaUnit.SquareDecimeter).ToString(swedishCulture));
             Assert.Equal("1 ft²", new Area(1, AreaUnit.SquareFoot).ToString(swedishCulture));
