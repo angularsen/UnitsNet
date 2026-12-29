@@ -117,7 +117,7 @@
         },
         {
           "Culture": "ru-RU",
-          "Abbreviations": [ "Вт/ч" ]
+          "Abbreviations": [ "Вт·ч", "Вт/ч" ]
         }
       ]
     },
@@ -134,7 +134,7 @@
         },
         {
           "Culture": "ru-RU",
-          "Abbreviations": [ "Вт/д" ]
+          "Abbreviations": [ "Вт·д", "Вт/д" ]
         }
       ]
     },

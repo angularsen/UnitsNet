@@ -2,6 +2,7 @@
 // Copyright 2013 Andreas Gullberg Larsen (andreas.larsen84@gmail.com). Maintained at https://github.com/angularsen/UnitsNet.
 
 using System;
+using System.Globalization;
 using UnitsNet.Units;
 using Xunit;
 
@@ -88,6 +89,17 @@ namespace UnitsNet.Tests
         protected override double TeraelectronVoltsInOneJoule => 6.2415093433e+6;
 
         protected override double HorsepowerHoursInOneJoule => 3.725061361111e-7;
+
+        [Theory]
+        [InlineData("5 кВт/ч", "5 кВт·ч")]
+        [InlineData("5 Вт/д", "5 Вт·д")]
+        public void ToString_LegacyRussianEnergyAbbreviation_UsesProductSign(string legacy, string expected)
+        {
+            var culture = CultureInfo.GetCultureInfo("ru-RU");
+            var energy = Energy.Parse(legacy, culture);
+
+            Assert.Equal(expected, energy.ToString(null, culture));
+        }
 
         [Fact]
         public void Constructor_UnitSystemSI_AssignsSIUnit()
