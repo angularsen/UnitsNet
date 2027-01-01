@@ -78,6 +78,10 @@ as binary floating point lose precision.
 - `Volume` abbreviations `hm³` and `km³` now parse unambiguously as true cubic hectometers and cubic kilometers.
 - Thousand cubic meters now formats as `10³·m³`, with `kcm` and `Kcm` as parsing aliases.
 - Count-style cubic-foot volume units now format as `Ccf`, `Mcf`, and `MMcf`.
+- `HeatTransferCoefficient` calorie units now format and parse as `cal/(h·m²·°C)` and `kcal/(h·m²·°C)`. Earlier versions
+  wrote calories as `kcal` and kilocalories as `kkcal`, so text saved by them now reads 1000 times too large and `kkcal`
+  is rejected. For strings known to come from an affected version, rewrite `kcal` to `cal` and `kkcal` to `kcal` before
+  parsing. Leave `kcal` from other or unknown sources as it is. #1749
 
 ### Serialization
 
