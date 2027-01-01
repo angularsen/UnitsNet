@@ -306,7 +306,7 @@ public class QuantityParser
     private Regex CreateRegexForQuantity(Type unitType, IFormatProvider? formatProvider)
     {
         var pattern = CreateRegexPatternForQuantity(unitType, formatProvider);
-        return new Regex(pattern, RegexOptions.Singleline | RegexOptions.IgnoreCase);
+        return new Regex(pattern, RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     }
 
     private Regex CreateRegexForQuantity<TUnitType>(IFormatProvider? formatProvider)
