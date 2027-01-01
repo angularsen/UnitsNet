@@ -76,6 +76,9 @@ as binary floating point lose precision.
 - Calling these extension methods with an incompatible unit type now throws `UnitNotFoundException` instead of `ArgumentException`. Code that catches `ArgumentException` around interface-based conversions may need to be updated. #1696
 - `SpecificVolume` abbreviation `mm³/kg` now parses as true cubic millimeters per kilogram (`1e-9 m³/kg`) instead of millesimal cubic meters per kilogram.
 - `Volume` abbreviations `hm³` and `km³` now parse unambiguously as true cubic hectometers and cubic kilometers.
+- zh-CN abbreviations for `Area.Hectare` and `Length.NauticalMile` are now `公顷` and `海里`. They were `英亩` (acre) and
+  `纳米` (nanometer), which failed to parse as ambiguous. Older zh-CN text with `英亩` or `纳米` now parses as acres or
+  nanometers, so reparsing saved display text needs the original unit. #1750
 - Thousand cubic meters now formats as `10³·m³`, with `kcm` and `Kcm` as parsing aliases.
 - Count-style cubic-foot volume units now format as `Ccf`, `Mcf`, and `MMcf`.
 
