@@ -3,6 +3,7 @@
 
 using System.Globalization;
 using UnitsNet.Tests.CustomQuantities;
+using UnitsNet.Tests.Helpers;
 using UnitsNet.Units;
 using Xunit;
 
@@ -10,6 +11,15 @@ namespace UnitsNet.Tests
 {
     public class QuantityParserTests
     {
+        [Fact]
+        public void Parse_UppercaseAbbreviations_WhenCurrentCultureIsTurkish()
+        {
+            using var scope = new CultureScope("tr-TR");
+
+            Assert.Equal(Length.FromInches(10), Length.Parse("10 IN", CultureInfo.InvariantCulture));
+            Assert.Equal(Pressure.FromPoundsForcePerSquareInch(50), Pressure.Parse("50 PSI", CultureInfo.InvariantCulture));
+        }
+
         [Fact]
         public void Parse_WithSingleCaseInsensitiveMatch_ParsesWithMatchedUnit()
         {
